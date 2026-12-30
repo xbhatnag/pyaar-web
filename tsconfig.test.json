@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "build",
+    // The client in ts/ is checked strictly by `npm run build` (tsconfig.build.json). Tests poke at it with partial
+    // fixtures and a DOM that may be null, so they are checked more loosely: the shapes of the API's responses (the
+    // fixtures in helpers.ts) are still checked against the generated types.
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "useUnknownInCatchVariables": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
+  },
+  "include": ["ts", "test"]
+}

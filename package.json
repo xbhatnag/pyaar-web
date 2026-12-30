@@ -1,0 +1,22 @@
+{
+  "name": "pyaar-web",
+  "private": true,
+  "type": "module",
+  "description": "The Pyaar web client, in TypeScript. It compiles to plain ES modules in src/pyaar_web/static/js, which the Python package ships and pyaar-server serves: nothing is needed to run it but a browser.",
+  "scripts": {
+    "types": "mkdir -p build && uv run --project ../pyaar-server pyaar-server openapi > build/openapi.json && openapi-typescript build/openapi.json -o ts/api-types.d.ts --default-non-nullable false",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "pretest": "tsc -p tsconfig.test.json",
+    "test": "node --test 'build/test/*.test.js'",
+    "pretest:e2e": "tsc -p tsconfig.test.json",
+    "test:e2e": "node --test build/test/e2e.test.js"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "jsdom": "^26.0.0",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "ts",
+    "outDir": "src/pyaar_web/static/js",
+    "types": []
+  },
+  "include": ["ts"]
+}
